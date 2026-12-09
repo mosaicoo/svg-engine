@@ -5345,7 +5345,7 @@ Suite: 1777 passing / 1 skipped (era 1766). Build 9 entry points + lint OK.
 
 ## 2026-05-27 — PAGES-REFACTOR Fase 5: paridade `<svge-editor>` ↔ `<svge-shell-pro>` (PageSelectionOverlay + Pages strip + bootstrap opt-in)
 
-**Contexto.** `<svge-shell-pro>` ganhou todas as peças de Pages/Artboards nas Fases 1-4 (interceptor AUTO_PARENT, bracket overlay, fusão PageOptions, hit-target persistente). `<svge-editor>` — o shell drop-in mais leve que serve outros projetos Mosaicoo + integrações de terceiros — ficou parcialmente desalinhado: brackets de página NÃO renderizavam, Pages strip não existia, e `resolvedTree`/`resolvedViewBox` ignoravam `activePage` (renderizava sempre `state.document().root`, então quem entrasse via `<svge-editor>` com D-079 doc via TUDO empilhado em vez do artboard ativo).
+**Contexto.** `<svge-shell-pro>` ganhou todas as peças de Pages/Artboards nas Fases 1-4 (interceptor AUTO_PARENT, bracket overlay, fusão PageOptions, hit-target persistente). `<svge-editor>` — o shell drop-in mais leve que serve outros projetos consumidores + integrações de terceiros — ficou parcialmente desalinhado: brackets de página NÃO renderizavam, Pages strip não existia, e `resolvedTree`/`resolvedViewBox` ignoravam `activePage` (renderizava sempre `state.document().root`, então quem entrasse via `<svge-editor>` com D-079 doc via TUDO empilhado em vez do artboard ativo).
 
 **O quê.** Migra `<svge-editor>` para paridade visual+comportamental com `<svge-shell-pro>` SEM mudar o default visual de nenhum consumidor existente:
 
@@ -6449,7 +6449,7 @@ existentes — todas mudanças são aditivas.
 
 - **P8 — AutoSave key global em multi-editor**. Antes:
   `STORAGE_KEY = 'svge:autosave'` literal hard-coded. Em hosts
-  Mosaicoo com 2+ editores na mesma origin, autosave do editor B
+  um host com 2+ editores na mesma origin, autosave do editor B
   sobrescrevia o slot do editor A — perda silenciosa de recovery.
   Agora:
   - Novo `AUTOSAVE_STORAGE_KEY: InjectionToken<string | null>` em
@@ -11952,7 +11952,7 @@ Plugins registram handlers em `app.config.ts` (injector root) que disparam `bus.
 - ✅ **1022/1022 specs** passando (1016 existentes + 6 novos do scope spec)
 - ✅ 6 entry points build clean; playground build clean (3.54 MB initial)
 - ✅ Zero breaking change: services mantêm `providedIn: 'root'` como fallback
-- ✅ Mosaicoo ganha API formal para embedar 2+ editores na mesma app
+- ✅ Hosts ganham API formal para embedar 2+ editores na mesma app
 
 **Não resolvido (registrado em D-042 "Fora de escopo")**
 
@@ -12312,7 +12312,7 @@ Validação manual do `<svge-shell-pro>` revelou 3 problemas:
 
 **Contexto**
 
-Após D-037 garantir os 3 modos de consumo via `<svge-editor>`, ficou claro que o "shell completo" ainda era **minimal** (apenas toolbar undo/redo/zoom + canvas + status). Apps Mosaicoo querendo editor profissional drop-in — menu bar, context menus, tool options bar, tools palette, sidebars com layers + inspector — precisavam compor 200+ linhas à mão. Equivalente Illustrator/Affinity/Inkscape como single component não existia.
+Após D-037 garantir os 3 modos de consumo via `<svge-editor>`, ficou claro que o "shell completo" ainda era **minimal** (apenas toolbar undo/redo/zoom + canvas + status). Apps consumidoras querendo editor profissional drop-in — menu bar, context menus, tool options bar, tools palette, sidebars com layers + inspector — precisavam compor 200+ linhas à mão. Equivalente Illustrator/Affinity/Inkscape como single component não existia.
 
 **Solução** (D-038 — 4 phases incrementais, 4 commits, ~1h de trabalho)
 
@@ -12381,19 +12381,19 @@ Cada phase: componente novo em `svg-engine/ui` + opt-in no `<svge-editor>` + ref
 
 ---
 
-## 2026-05-20 — Shell-refinement: D-034 + D-035 + D-037 (invariantes Mosaicoo)
+## 2026-05-20 — Shell-refinement: D-034 + D-035 + D-037 (invariantes do consumidor)
 
 **Contexto**
 
 O `<svge-editor>` era um "minimal shell" (apenas undo/redo + zoom + canvas). Plugins registrados no `MenuContributionRegistry` (D-023 cat 9) não tinham onde aparecer porque o `<svge-toolbar>` (Bloco 4e) existia em paralelo mas nunca foi integrado. Drop-in shell pra consumer terceiro era enganoso. Adicionalmente, status indicators (cursor, zoom, tool ativa, selection count, snap mode, dirty flag, isolation breadcrumb) estavam todos espalhados no `playground-home.component.html` — consumer terceiro precisava reescrever esse hud.
 
-**Decisão Mosaicoo (D-037) — gate explícito**
+**Decisão do mantenedor (D-037) — gate explícito**
 
-Usuário/Mosaicoo deixou claro que o produto SVGEngine será consumido em **3 modos distintos** simultaneamente no ecossistema:
+O mantenedor deixou claro que o produto SVGEngine será consumido em **3 modos distintos** simultaneamente no ecossistema:
 
 1. **Headless puro** — canvas + overlays montados à mão; chrome próprio (já garantido pré-D-034/D-035 via D-017)
 2. **Shell completo** — editor pronto em página dedicada
-3. **Shell parcial** — canvas dentro de painéis menores OR chrome híbrido (toolbar Mosaicoo + canvas SVGEngine + status custom)
+3. **Shell parcial** — canvas dentro de painéis menores OR chrome híbrido (toolbar do host + canvas SVGEngine + status custom)
 
 Expandir o `<svge-editor>` sem quebrar (1) era o risco — D-037 formaliza as invariantes e cobre com specs.
 

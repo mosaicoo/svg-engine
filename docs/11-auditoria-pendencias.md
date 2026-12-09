@@ -493,7 +493,7 @@ Constant removido após verificação protocolo-correta de zero consumers. O gre
 
 **Echo skipping**: capturamos a referência exata do array do registry que a sync discovery consumiu e curto-circuitamos qualquer firing do effect onde o signal ainda retorna essa mesma referência. Identidade referencial é robusta porque o `MenuContributionRegistry` cria array novo em `register`/`dispose` (atualização imutável). Resolve a corrida do timing assíncrono do effect Angular (1ª execução pode ocorrer antes OU depois de mudanças tardias — flag "skip first" seria não-confiável).
 
-**Impacto**: plugins de domínio (Mosaicoo, terceiros) instalados pós-bootstrap agora têm seus menu items auto-descobertos como intents — comandáveis por voz/NLU sem reinstalar o `builtinNluPlugin`. Built-in plugins instalados antes continuam funcionando exatamente como antes (mesmo caminho da sync discovery inicial).
+**Impacto**: plugins de domínio de terceiros instalados pós-bootstrap agora têm seus menu items auto-descobertos como intents — comandáveis por voz/NLU sem reinstalar o `builtinNluPlugin`. Built-in plugins instalados antes continuam funcionando exatamente como antes (mesmo caminho da sync discovery inicial).
 
 **Histórico da implementação**: tentativa inicial nesta mesma sessão usou flag `firstEffectRun` que falhou nos specs reativos (effect do Angular assíncrono → "first run" capturava mudanças tardias e ainda pulava). Revertida via opção A (commit reset), reimplementada com identidade referencial e validada em build + 2 specs focados (42/42 passing).
 

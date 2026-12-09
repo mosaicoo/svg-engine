@@ -174,7 +174,7 @@ import { SvgParser } from '@mosaicoo/svg-engine/io';
 // Caso 3 — otimização standalone (CLI/server-side futuro)
 import { OptimizationPipeline, PathOptimizer } from '@mosaicoo/svg-engine/optimize';
 
-// Caso 4 — editor completo (consumo Mosaicoo / playground)
+// Caso 4 — editor completo (consumo por um host / playground)
 import { SvgEditorComponent } from '@mosaicoo/svg-engine/ui';
 ```
 
@@ -200,7 +200,7 @@ flowchart TD
   subgraph Consumers["CONSUMER APPS (Angular)"]
     direction LR
     PG["playground<br/>(desenvolvimento)"]
-    MOS["Mosaicoo<br/>(produto interno)"]
+    MOS["Host<br/>(app consumidora)"]
     STD["svg-studio<br/>(deliverable produto)"]
     EXT["3rd party<br/>(npm consumer)"]
   end
@@ -240,7 +240,7 @@ flowchart TD
 
   PG ==>|"Modos 1-4:<br/>showcase de todos"| UI
   STD ==>|"Modo 2 puro:<br/>shell-pro full-bleed"| UI
-  MOS ==>|"Mosaicoo escolhe<br/>por painel<br/>(D-037)"| UI
+  MOS ==>|"host compõe<br/>por painel<br/>(D-037)"| UI
   EXT -.->|"Modo 2"| UI
   EXT -.->|"Modo 1<br/>(headless puro)"| EDIT
   EXT -.->|"Modo 1"| RENDER
