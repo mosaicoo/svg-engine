@@ -9,7 +9,7 @@
 > Render, manipulate and optimize SVG inside any Angular app.
 
 [![npm version](https://img.shields.io/npm/v/@mosaicoo/svg-engine.svg)](https://www.npmjs.com/package/@mosaicoo/svg-engine)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Angular](https://img.shields.io/badge/Angular-21%2B-DD0031.svg)](https://angular.dev/)
 
 `@mosaicoo/svg-engine` ships **9 secondary entry points** so you only pay for what
@@ -247,8 +247,8 @@ in the repository under [`docs/`](https://github.com/mosaicoo/svg-engine/tree/ma
 
 ## License
 
-[Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) — see
+[MIT License](https://opensource.org/licenses/MIT) — see
 [LICENSE](https://github.com/mosaicoo/svg-engine/blob/main/LICENSE) and
-[NOTICE](https://github.com/mosaicoo/svg-engine/blob/main/NOTICE).
+[THIRD-PARTY-NOTICES.md](https://github.com/mosaicoo/svg-engine/blob/main/THIRD-PARTY-NOTICES.md).
 
 Copyright © 2026 Mosaicoo.

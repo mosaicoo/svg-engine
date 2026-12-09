@@ -4,6 +4,6 @@
   "lib": {
     "entryFile": "src/public-api.ts"
   },
-  "assets": ["LICENSE", "NOTICE", "brand"],
+  "assets": ["LICENSE", "brand"],
   "allowedNonPeerDependencies": ["polygon-clipping"]
 }

@@ -3024,3 +3024,31 @@ number 50 + unit`), o slider sobrava ~75px.
 - **Verificação**: build lib/playground/svg-studio sem erros; `test:lib` 3012
   passed (inclui guard-rail da API — superfície inalterada); lint 3 projetos.
   Referência: histórico 08 (2026-10-25, D-150).
+
+## D-151 — Licença: Apache-2.0 → MIT (a partir da próxima versão)
+
+- **Data**: 2026-12-09
+- **Status**: Aceita
+- **Contexto**: decisão do mantenedor de alinhar os quatro projetos open source
+  (svg-engine, kanban, form, chat) sob **MIT**. Verificações feitas antes da
+  troca: nenhum código de terceiros copiado/vendorizado no repositório (sem
+  cabeçalhos SPDX/Copyright/"Licensed under" no código-fonte); todos os commits
+  humanos do histórico são do mantenedor (os trailers `Co-Authored-By: Claude`
+  antigos são atribuição de ferramenta, não autoria externa).
+- **Mudança**: `LICENSE` (raiz e `projects/svg-engine/`) passa ao texto MIT
+  padrão, "Copyright (c) 2026 Mosaicoo"; `license: "MIT"` nos `package.json`;
+  o `NOTICE` (mecanismo da Apache) é removido do repo e do tarball
+  (`ng-package.json` → `assets: ["LICENSE", "brand"]`); as atribuições de
+  terceiros que ele listava (Angular, polygon-clipping, tslib, RxJS) foram
+  preservadas em `THIRD-PARTY-NOTICES.md`. README (raiz e pacote),
+  CONTRIBUTING e template de PR passam a dizer MIT (o brief interno de open
+  source, fora do repositório, foi alinhado também).
+- **O que NÃO muda**: versões já publicadas (0.1.0–0.3.0) e a linha
+  `release/0.2.x` continuam Apache-2.0 — não se altera nem republica o que já
+  saiu; a troca vale do próximo release em diante (aviso fixo no CHANGELOG).
+  Licenças de terceiros documentadas em `THIRD-PARTY-NOTICES.md` e no submódulo
+  `assets/ml/whisper` (conversão ONNX Apache-2.0, pesos MIT) são dos
+  respectivos autores e seguem como estão.
+- **Pendências fora deste repo**: svgengine-site menciona Apache-2.0 em 12
+  arquivos (README, CLAUDE.md, contributing/index/faq em en/pt/es); playground e
+  test-npm não mencionam.

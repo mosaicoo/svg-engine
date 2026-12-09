@@ -6,6 +6,17 @@
 
 ---
 
+## 2026-12-09 — D-151 — Licença passa de Apache-2.0 para MIT ⚖️
+
+Troca de licença decidida pelo mantenedor para os quatro projetos open source.
+Antes de trocar: sem código de terceiros vendorizado e sem autor humano externo
+no histórico. `LICENSE` MIT (raiz + pacote), `license: "MIT"` nos
+`package.json`, `NOTICE` removido (atribuições preservadas em
+`THIRD-PARTY-NOTICES.md`) e fora do tarball; README/CONTRIBUTING/PR template/
+brief interno atualizados. Versões já publicadas e a linha `release/0.2.x`
+permanecem Apache-2.0 (aviso fixo no CHANGELOG). Decisão em
+[04-decisoes-tecnicas](04-decisoes-tecnicas.md) (D-151).
+
 ## 2026-10-25 — D-150 — Angular/Material 22 + TypeScript 6 + duas linhas de suporte 🚀
 
 Upgrade da biblioteca para **Angular 22.2 / Material 22.2 / TypeScript 6.0**

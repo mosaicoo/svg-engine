@@ -5,7 +5,7 @@ project up, the checks your change must pass, and how pull requests are
 reviewed.
 
 By contributing you agree that your contributions are licensed under the
-[Apache License 2.0](LICENSE), the same license that covers this project.
+[MIT License](LICENSE), the same license that covers this project.
 
 ## Code of conduct
 

@@ -24,7 +24,7 @@
     "anchor-editor"
   ],
   "author": "Mosaicoo",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "homepage": "https://github.com/mosaicoo/svg-engine#readme",
   "bugs": {
     "url": "https://github.com/mosaicoo/svg-engine/issues"

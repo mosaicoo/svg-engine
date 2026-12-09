@@ -56,4 +56,4 @@ None
 - [ ] The public API snapshot was regenerated if exports changed
       (`UPDATE_API_SNAPSHOT=1 npm run test:lib`) and the diff is intentional
 - [ ] No credentials, tokens or personal data are included
-- [ ] I agree to license my contribution under the Apache License 2.0
+- [ ] I agree to license my contribution under the MIT License
