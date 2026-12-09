@@ -26,8 +26,8 @@ dist-tag `angular-21`) e a `main` segue para **0.3.x** (Angular 22, `latest`).
 ## 2026-07-07 — D-149 — Preservação do `id` autoral no round-trip (import→export) + campo Element ID 🔖
 
 SVGs autorados por ferramentas externas (Illustrator/Inkscape) usam `id` para
-identificar elementos que sistemas downstream (ex.: mapas do `two`, consumidor
-do svg-engine) ligam a dados/thresholds. O round-trip `svgImporter →
+identificar elementos que sistemas downstream (ex.: um visualizador
+de mapas que consome o svg-engine) ligam a dados/thresholds. O round-trip `svgImporter →
 svgExporter` **descartava** esse `id` — o importer nem o capturava, e o exporter
 só emitia `<title>` de `metadata.name` (decisão D-072g) — quebrando o bind ao
 editar-e-salvar.
@@ -4776,10 +4776,10 @@ playground + stamp-plugin) consolidada em **`docs/13-plataforma-de-plugins.md`**
 - **Teste real da Fase 2 em produção**: `mosaicoo-hello` carregado de
   `https://svgstudio.mosaicoo.tech/plugins/...` no Studio publicado — snackbar,
   console e aba External confirmados. Transporte/guardas/lifecycle provados.
-- **Spike Native Federation** (branch `spike/native-federation-3.1`, NÃO
-  mergeada): host+remote buildam, Angular compartilha, mas os entry-points
-  secundários do svg-engine não fecham (shareAll/ignoreUnusedDeps/stack ML).
-  **Rejeitada para o marketplace**; doc do spike na branch.
+- **Compartilhamento de runtime host/remote** avaliado em spike (não
+  mergeado): host e remote buildam, mas os entry-points secundários do
+  svg-engine não fecham. **Rejeitado para o marketplace**; registro técnico
+  mantido fora deste repositório.
 - **Decisão D-084 — três canais**: (1) build-time/npm full-power p/ interno +
   embedding (inalterado); (2) **marketplace via Host-API factory** — módulo
   exporta `default(host: SvgeHostApi) => EditorPlugin`, fachada estreita e

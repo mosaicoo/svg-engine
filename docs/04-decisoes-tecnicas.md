@@ -2563,13 +2563,12 @@ Federation.**
   em produção (`svgstudio.mosaicoo.tech/plugins/...`), mas só para plugins
   **autônomos** — um plugin que importa `@mosaicoo/svg-engine` carrega uma 2ª cópia e o
   DI não casa.
-- **Alternativa avaliada e rejeitada**: **Native Federation** (spike real na
-  branch `spike/native-federation-3.1`). Host/remote buildam e o Angular
-  compartilha, mas os **entry-points secundários** (`@mosaicoo/svg-engine/edit`/`core`…)
-  não fecham (shareAll só cobre o primário; `share()` explícito é descartado
-  por `ignoreUnusedDeps:true`; desligar a feature quebra o build na stack ML
-  nativa). Custo de integração alto/incerto com 9 entry-points + ML. Detalhes
-  em `SPIKE-native-federation-3.1.md` (na branch).
+- **Alternativa avaliada e rejeitada**: carregar plugins como _remotes_ que
+  compartilham o runtime do svg-engine com o host. Host e remote buildam e o
+  Angular é compartilhado, mas os **entry-points secundários**
+  (`@mosaicoo/svg-engine/edit`/`core`…) não fecham, e o custo de integração é
+  alto/incerto com 9 entry-points + ML. O registro técnico dessa avaliação é
+  mantido fora deste repositório.
 - **Decisão**: três canais com um princípio comum (lib = mecanismo, app =
   política):
   1. **Build-time/npm** (interno + embedding) — `EditorPlugin` +
@@ -2938,8 +2937,8 @@ number 50 + unit`), o slider sobrava ~75px.
 - **Data**: 2026-07-07
 - **Status**: Aceita
 - **Contexto**: SVGs autorados por ferramentas externas (Illustrator/Inkscape)
-  usam `id` para identificar elementos que sistemas downstream (ex.: mapas do
-  `two`, consumidor do svg-engine) ligam a dados/thresholds. O round-trip
+  usam `id` para identificar elementos que sistemas downstream (ex.: um
+  visualizador de mapas que consome o svg-engine) ligam a dados/thresholds. O round-trip
   `svgImporter → svgExporter` **descartava** esse `id`: o importer sequer o
   capturava (a resolução de nome lê `<title>`/`inkscape:label`/`data-svge-name`,
   não `id`), e o exporter só emitia `<title>` de `metadata.name` (decisão
@@ -2979,7 +2978,7 @@ number 50 + unit`), o slider sobrava ~75px.
 - **Alternativas descartadas**: (a) emitir sempre = poluiria o output de assets
   criados no editor; (b) reusar `metadata.name` como id = mistura nome humano
   com id de bind (renomear quebraria o bind); (c) script pós-export (a saída do
-  D-072g) = não serve ao fluxo editar-e-salvar do `two`.
+  D-072g) = não serve ao fluxo editar-e-salvar desse consumidor.
 - **Verificação**: `build:lib` + `lint` (3 projetos) + `test:lib` (**3012**)
   verdes; API snapshot regenerado (+`stripAuthoredIdsOptimizer`); browser no
   `/pro-editor` (campo Element ID renderiza; nó novo = vazio; digitar `innerroot`
@@ -2992,7 +2991,7 @@ number 50 + unit`), o slider sobrava ~75px.
 - **Contexto**: Angular 22.2 (estável desde 2026-06-03) exige **TypeScript 6.0**
   e **Node ≥ 22.22.3 / ≥ 24.15**. Política oficial: um app só consome lib
   compilada com Angular **igual ou menor** — publicar a lib buildada em 22
-  arrastaria todos os consumidores (mosaicoo-front-end, svgengine-playground,
+  arrastaria todos os consumidores (apps em produção, svgengine-playground,
   svgengine-test-npm, todos em 21.2). Exigência do produto: subir a lib **sem**
   obrigar a migração dos consumidores agora.
 - **Decisão — duas linhas**: `main` → **0.3.x** (Angular 22, peers `^22.0.0`,
