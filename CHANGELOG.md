@@ -11,6 +11,21 @@ The versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html
 > published to npm — 0.1.0, 0.1.1, 0.1.2, 0.2.0 and 0.3.0, including the `release/0.2.x`
 > maintenance line — remain under Apache-2.0 and are neither changed nor republished.
 
+## [0.4.0](https://github.com/mosaicoo/svg-engine/compare/v0.3.0...v0.4.0) (2026-12-10)
+
+### ⚠ BREAKING CHANGES
+
+- **license:** a licença de distribuição passa de Apache-2.0 para MIT a
+  partir desta versão. Versões já publicadas no npm permanecem Apache-2.0.
+
+### Bug Fixes
+
+- **voice:** copy ORT assets from hoisted dependency ([#24](https://github.com/mosaicoo/svg-engine/issues/24)) ([c9b37e9](https://github.com/mosaicoo/svg-engine/commit/c9b37e925cb1579dbecbee7518841e97df5cdd82))
+
+### Chores
+
+- **license:** troca a licença de Apache-2.0 para MIT (a partir da próxima versão) ([#39](https://github.com/mosaicoo/svg-engine/issues/39)) ([5609728](https://github.com/mosaicoo/svg-engine/commit/5609728cb9f7358ad9471bbc92da5fecf3f828bc))
+
 ## [0.3.0](https://github.com/mosaicoo/svg-engine/compare/v0.2.0...v0.3.0) (2026-10-25)
 
 ### ⚠ BREAKING CHANGES
