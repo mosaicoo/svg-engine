@@ -59,3 +59,14 @@ A engine de voz padrão (`svg-engine/ai/nlu-ui` → `VoiceRecognitionService`) u
 terceiros — o reconhecimento é provido pelo próprio browser (e pode delegar a
 serviços em nuvem do vendor, fora do controle do SVGEngine). É justamente essa
 dependência de nuvem que motivou a adição da engine Whisper local acima.
+
+## Dependências de runtime (peer e dependencies do pacote)
+
+Resolvidas pelo consumidor via npm (não há código delas copiado para este
+repositório). Atribuições preservadas do antigo arquivo `NOTICE` (removido na
+troca da licença do projeto para MIT):
+
+- **Angular** (https://angular.dev) — MIT License — Copyright (c) Google LLC
+- **polygon-clipping** (https://github.com/mfogel/polygon-clipping) — MIT License — Copyright (c) 2018 Mike Fogel
+- **tslib** (https://www.typescriptlang.org/) — Apache-2.0 / 0BSD — Copyright (c) Microsoft Corporation
+- **RxJS** (https://rxjs.dev) — Apache-2.0 — Copyright (c) Google LLC

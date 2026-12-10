@@ -6,6 +6,11 @@ This file is **auto-generated** from [Conventional Commits](https://www.conventi
 
 The versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+> **License change.** Starting with the first version published after 0.3.0, svg-engine
+> is distributed under the **MIT License** (previously Apache-2.0). Versions already
+> published to npm — 0.1.0, 0.1.1, 0.1.2, 0.2.0 and 0.3.0, including the `release/0.2.x`
+> maintenance line — remain under Apache-2.0 and are neither changed nor republished.
+
 ## [0.3.0](https://github.com/mosaicoo/svg-engine/compare/v0.2.0...v0.3.0) (2026-10-25)
 
 ### ⚠ BREAKING CHANGES

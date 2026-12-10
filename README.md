@@ -15,7 +15,7 @@ optional AI/natural-language command layer.
 Still on Angular 21? Install the `angular-21` dist-tag (the `0.2.x` line).
 
 > Published as [`@mosaicoo/svg-engine`](https://www.npmjs.com/package/@mosaicoo/svg-engine)
-> under **Apache-2.0**. **3012 specs across 227 files** pass on every change
+> under **MIT**. **3012 specs across 227 files** pass on every change
 > (Vitest, 1 skipped). See [Project status](#project-status).
 >
 > The editor covers a professional feature set:
@@ -444,5 +444,6 @@ describes the private reporting process and what is in scope.
 
 ## License
 
-[Apache License 2.0](LICENSE) — see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+[MIT License](LICENSE) — see [`LICENSE`](LICENSE); third-party attributions live in
+[`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
 Copyright © 2026 Mosaicoo.
