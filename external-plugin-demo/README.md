@@ -91,7 +91,7 @@ npm run start          # ng serve (svg-studio é o app default)
 `mosaicoo-hello` é autônomo de propósito. Um plugin compilado como o **STAMP** importa
 APIs do engine (`ToolRegistry`, `CommandBus`, …); carregá-lo por URL exige compartilhar o
 `svg-engine` + Angular do host (senão os tokens de DI não casam). Essa camada de
-compartilhamento (**Native Federation** recomendada) é escopo da **Fase 3**.
+compartilhamento de runtime é escopo da **Fase 3**.
 
 ## 3. Caso negativo (opcional)
 

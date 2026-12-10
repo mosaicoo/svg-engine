@@ -11,7 +11,7 @@
 // SEGUNDA cópia das classes (ToolRegistry, CommandBus, …) e os tokens de
 // DI não bateriam com os do host (NullInjectorError no install). Plugins
 // que precisam integrar com o engine dependem de uma camada de
-// compartilhamento (Native Federation / import-map) — escopo da Fase 3.
+// compartilhamento de runtime (ex.: import-map) — escopo da Fase 3.
 //
 // Por ser autônomo, este plugin prova exatamente o que a Fase 2 entrega:
 // transporte (import remoto) → validação do manifesto → allowlist de

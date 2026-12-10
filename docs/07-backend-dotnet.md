@@ -17,7 +17,7 @@ abaixo for verdadeira:
 3. **Exportação pesada** que não pode rodar no cliente
    (rasterização em alta resolução, PDF complexo).
 4. Necessidade de **autenticação/autorização** centralizada.
-5. **Integração com sistemas Mosaicoo** que exigem proxy/gateway.
+5. **Integrações** que exigem proxy/gateway.
 
 Enquanto nenhuma dessas condições estiver presente, o editor permanece
 **100% client-side** — o que simplifica deploy, custo e privacidade.
@@ -40,7 +40,7 @@ Enquanto nenhuma dessas condições estiver presente, o editor permanece
 - **Contrato**: OpenAPI gerado; tipos TypeScript do frontend gerados
   a partir do contrato (não escritos à mão).
 - **Auth**: ASP.NET Core Identity ou OIDC (a definir).
-- **Persistência**: a decidir (PostgreSQL é a escolha padrão Mosaicoo,
+- **Persistência**: a decidir (PostgreSQL é a escolha padrão,
   a confirmar quando o gatilho for ativado).
 - **Segurança**:
   - SVGs nunca são executados/renderizados no servidor sem sandbox.

@@ -895,19 +895,19 @@ Standalone usável fora do `<svge-editor>` — consumers podem montar isoladamen
 
 ---
 
-## D-037 — Invariantes Mosaicoo: as 3 formas de consumir o editor
+## D-037 — Invariantes do consumidor: as 3 formas de consumir o editor
 
 - **Data**: 2026-05-20
 - **Status**: Decidida + implementada + coberto por specs
-- **Contexto**: Decisão explícita do user/Mosaicoo: o produto será consumido em **3 modos distintos** dependendo do caso de uso (canvas embedável em painéis menores, editor completo em pages dedicadas, customizações intermediárias). A decisão de expandir `<svge-editor>` com D-034/D-035 trouxe o risco de "matar" o caminho headless puro — esta D-037 formaliza as três premissas como **invariantes não-negociáveis** garantidas estruturalmente.
+- **Contexto**: Decisão explícita do mantenedor: o produto será consumido em **3 modos distintos** dependendo do caso de uso (canvas embedável em painéis menores, editor completo em pages dedicadas, customizações intermediárias). A decisão de expandir `<svge-editor>` com D-034/D-035 trouxe o risco de "matar" o caminho headless puro — esta D-037 formaliza as três premissas como **invariantes não-negociáveis** garantidas estruturalmente.
 
 ### Os 3 modos garantidos
 
-| Modo                  | O que importa                                                                          | Material no bundle?    | Uso típico Mosaicoo                                                                                            |
-| --------------------- | -------------------------------------------------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **1. Headless puro**  | `core` + `render` + `edit` apenas (ignora `/ui`)                                       | ❌ Zero                | Painéis menores onde o consumer constrói toda a UI custom; embed em outras apps Mosaicoo que já têm seu chrome |
-| **2. Shell completo** | `<svge-editor>` sem flags (default)                                                    | ✅ Sim                 | Página dedicada de edição — drop-in completo (toolbar + canvas + status bar + plugin contributions)            |
-| **3. Shell parcial**  | `<svge-editor [showToolbar]="false">` ou `[showStatusBar]="false"` + slots de projeção | ✅ Sim (sem usar tudo) | Canvas com chrome Mosaicoo, OR shell completo com status bar custom, OR qualquer mix                           |
+| Modo                  | O que importa                                                                          | Material no bundle?    | Uso típico do host                                                                                            |
+| --------------------- | -------------------------------------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **1. Headless puro**  | `core` + `render` + `edit` apenas (ignora `/ui`)                                       | ❌ Zero                | Painéis menores onde o consumer constrói toda a UI custom; embed em outras apps do host que já têm seu chrome |
+| **2. Shell completo** | `<svge-editor>` sem flags (default)                                                    | ✅ Sim                 | Página dedicada de edição — drop-in completo (toolbar + canvas + status bar + plugin contributions)           |
+| **3. Shell parcial**  | `<svge-editor [showToolbar]="false">` ou `[showStatusBar]="false"` + slots de projeção | ✅ Sim (sem usar tudo) | Canvas com chrome do host, OR shell completo com status bar custom, OR qualquer mix                           |
 
 ### Como ficam garantidos
 
@@ -940,7 +940,7 @@ Modo 1 (headless puro) é garantido estruturalmente — não testável de dentro
 
 - **Data**: 2026-05-20
 - **Status**: Decidida + implementada (4 phases)
-- **Contexto**: D-037 garantiu 3 modos de consumo via `<svge-editor>` (headless puro / shell completo / shell parcial / canvas-only). Mas "shell completo" era **minimal** — apenas toolbar (undo/redo/zoom) + canvas + status bar. Apps Mosaicoo que querem editor profissional **drop-in** (menu bar, context menus, tool options bar, sidebars com layers + inspector, tools palette à esquerda) tinham que compor à mão (200+ linhas de wiring). Equivalente Illustrator/Affinity/Inkscape não existia.
+- **Contexto**: D-037 garantiu 3 modos de consumo via `<svge-editor>` (headless puro / shell completo / shell parcial / canvas-only). Mas "shell completo" era **minimal** — apenas toolbar (undo/redo/zoom) + canvas + status bar. Apps consumidoras que querem editor profissional **drop-in** (menu bar, context menus, tool options bar, sidebars com layers + inspector, tools palette à esquerda) tinham que compor à mão (200+ linhas de wiring). Equivalente Illustrator/Affinity/Inkscape não existia.
 
 ### Decisão
 
@@ -971,15 +971,15 @@ Constantes `MENU_SLOT` e `CONTEXT_MENU_SLOT` exportadas de `@mosaicoo/svg-engine
 
 ### Diferença `<svge-editor>` vs `<svge-shell-pro>`
 
-| Aspecto       | `<svge-editor>` (Bloco 4a + D-034/035/038 opt-in)     | `<svge-shell-pro>` (D-038 Phase 4)                               |
-| ------------- | ----------------------------------------------------- | ---------------------------------------------------------------- |
-| Defaults      | toolbar + canvas + status (D-037 modes 2-4)           | TUDO ativo (defaults profissionais)                              |
-| Layout        | flexbox vertical simples                              | CSS grid + sidebars dockáveis                                    |
-| Tools palette | ❌                                                    | ✅ esquerda                                                      |
-| Layers panel  | ❌                                                    | ✅ direita topo                                                  |
-| Inspector     | ❌                                                    | ✅ direita baixo                                                 |
-| Menu bar      | opt-in via `[showMenuBar]`                            | sempre on                                                        |
-| Use case      | Mosaicoo embed em painéis, canvas-only, shell minimal | Mosaicoo "editor pro" página dedicada, drop-in Illustrator-grade |
+| Aspecto       | `<svge-editor>` (Bloco 4a + D-034/035/038 opt-in) | `<svge-shell-pro>` (D-038 Phase 4)                              |
+| ------------- | ------------------------------------------------- | --------------------------------------------------------------- |
+| Defaults      | toolbar + canvas + status (D-037 modes 2-4)       | TUDO ativo (defaults profissionais)                             |
+| Layout        | flexbox vertical simples                          | CSS grid + sidebars dockáveis                                   |
+| Tools palette | ❌                                                | ✅ esquerda                                                     |
+| Layers panel  | ❌                                                | ✅ direita topo                                                 |
+| Inspector     | ❌                                                | ✅ direita baixo                                                |
+| Menu bar      | opt-in via `[showMenuBar]`                        | sempre on                                                       |
+| Use case      | Host embed em painéis, canvas-only, shell minimal | Host "editor pro" em página dedicada, drop-in Illustrator-grade |
 
 ### Garantias verificadas
 
@@ -992,13 +992,13 @@ Constantes `MENU_SLOT` e `CONTEXT_MENU_SLOT` exportadas de `@mosaicoo/svg-engine
 
 ### Quando reabrir
 
-- Se aparecer caso de uso onde `<svge-shell-pro>` precisa flags individuais (probably algum subset da Mosaicoo querendo o pro mas sem layers panel): expor `[showLayersPanel]` / `[showInspector]` flags. Hoje a opinião do shell-pro é "vem com tudo ou usa svge-editor".
+- Se aparecer caso de uso onde `<svge-shell-pro>` precisa flags individuais (algum consumidor querendo o pro mas sem layers panel): expor `[showLayersPanel]` / `[showInspector]` flags. Hoje a opinião do shell-pro é "vem com tudo ou usa svge-editor".
 - Se layout dockável "à la VSCode" (drag-and-drop de panels) for demandado: refatorar para `<svge-dock-layout>` + persist em localStorage.
 - D-022b ainda pendente (pivot afetar scale/resize). Independente desta sprint.
 
 ### Fix pós-Phase 4 (2026-05-20, mesma data)
 
-Após validação manual no playground o usuário Mosaicoo reportou que `<svge-shell-pro>` parecia incompleto:
+Após validação manual no playground o mantenedor reportou que `<svge-shell-pro>` parecia incompleto:
 
 1. **Não dava para criar/manipular shapes** — bug arquitetural antigo: `<svge-editor>` e `<svge-shell-pro>` nunca rotearam pointer events para `ToolHostService.routePointer*`. Apenas o `playground-home` fazia esse wireup manual. **Fix**: nova diretiva `[svgeShellInteractions]` em `@mosaicoo/svg-engine/edit/lib/tool/` — wire pointer → tool routes + click-select via hit-testing + Delete/Backspace. Aplicada automaticamente em `<svge-editor>` e `<svge-shell-pro>`.
 2. **Tools palette com 7 chaves-inglesa** — built-in tools (select/pen/pencil/rect/ellipse/polygon/text) nunca tiveram campo `icon` definido porque ninguém renderizava ícones antes do D-038 Phase 4. **Fix**: adicionados Material icons (`arrow_selector_tool`, `ads_click`, `edit`, `draw`, `crop_square`, `radio_button_unchecked`, `pentagon`, `title`).
@@ -1070,7 +1070,7 @@ http://localhost:4200/shell-pro-demo
 
 ### Quando reabrir
 
-- Se Mosaicoo demandar marquee em **deep mode** (selecionar leaves dentro de grupos): hoje hit-test é sempre `'group'` — adicionar input opcional `[svgeShellInteractionsMode]` para alternar.
+- Se um consumidor demandar marquee em **deep mode** (selecionar leaves dentro de grupos): hoje hit-test é sempre `'group'` — adicionar input opcional `[svgeShellInteractionsMode]` para alternar.
 - Se aparecer apetite por isolar interações em services testáveis sem DOM (vs diretiva): refatorar para `EditorInteractionsService` + diretiva fina que delega.
 
 ---
@@ -1138,7 +1138,7 @@ http://localhost:4200/shell-pro-demo
 
 - Quando aparecer `ClipboardService`: adicionar Ctrl+C/X/V ao plugin.
 - Quando aparecer `DuplicateCommand`: adicionar Ctrl+D.
-- Se um consumer Mosaicoo demandar Cmd-only no Mac (vs Ctrl-or-Cmd): hoje a combinação `Ctrl` matcha ambos; bifurcar via plugin custom seria a saída.
+- Se um consumidor demandar Cmd-only no Mac (vs Ctrl-or-Cmd): hoje a combinação `Ctrl` matcha ambos; bifurcar via plugin custom seria a saída.
 
 ---
 
@@ -1302,7 +1302,7 @@ Se em algum futuro `ui` precisar evoluir em cadência **dramaticamente** diferen
 
 - Se o `ui` virar mais consumido que o headless (consumer headless = <10% dos usuários) — **reposicionar produto**.
 - Se Angular dropar Material e exigir migração brutal — **revisar o que é "conveniência"** quando o custo de conveniência sobe.
-- Se a Mosaicoo demandar release de `ui` independente do headless por X meses seguidos — **reabrir a separação em 2 pacotes**.
+- Se um consumidor demandar release de `ui` independente do headless por X meses seguidos — **reabrir a separação em 2 pacotes**.
 
 ---
 
@@ -1310,7 +1310,7 @@ Se em algum futuro `ui` precisar evoluir em cadência **dramaticamente** diferen
 
 - **Data**: 2026-05-21
 - **Status**: Decidida + implementada
-- **Contexto**: Bug visível no playground após D-041 — ao navegar entre `/custom-editor` → `/basic-editor` → `/embeddable-canvas`, as **shapes apareciam compartilhadas** entre rotas (cada rota seedava shapes mas o documento era o mesmo) e os elementos do canvas apareciam **esmaecidos** (estado de `IsolationService` / `LayersService` / outline mode persistia entre rotas). Investigação revelou que TODOS os 20+ services de estado da library são `providedIn: 'root'` (singletons app-wide). Funciona para apps single-editor; **quebra a partir de 2 instâncias** de editor no mesmo app Angular (caso de uso real: Mosaicoo embedando 2 editores em painéis side-by-side, ou playground com múltiplas rotas demonstrando modos).
+- **Contexto**: Bug visível no playground após D-041 — ao navegar entre `/custom-editor` → `/basic-editor` → `/embeddable-canvas`, as **shapes apareciam compartilhadas** entre rotas (cada rota seedava shapes mas o documento era o mesmo) e os elementos do canvas apareciam **esmaecidos** (estado de `IsolationService` / `LayersService` / outline mode persistia entre rotas). Investigação revelou que TODOS os 20+ services de estado da library são `providedIn: 'root'` (singletons app-wide). Funciona para apps single-editor; **quebra a partir de 2 instâncias** de editor no mesmo app Angular (caso de uso real: um host embedando 2 editores em painéis side-by-side, ou playground com múltiplas rotas demonstrando modos).
 
 ### Decisão
 
@@ -1372,7 +1372,7 @@ Plugins como `builtinEditorShortcutsPlugin` registram handlers que disparam `bus
 
 ### Fora de escopo
 
-- **Multi-editor in same view** (Mosaicoo split-panel com 2 `<svge-editor>` lado a lado): tecnicamente suportado pelo helper, mas keyboard dispatch precisa de **focus-aware routing** (qual editor recebe Ctrl+Z?). Hoje, ambos os `ShortcutService` escutam `document.keydown` e ambos disparam — comportamento aceitável em routing (só um editor mounted) mas problemático em split-view. Registrar como **D-???? Focus-aware shortcut dispatch** quando o caso real aparecer.
+- **Multi-editor in same view** (host com split-panel e 2 `<svge-editor>` lado a lado): tecnicamente suportado pelo helper, mas keyboard dispatch precisa de **focus-aware routing** (qual editor recebe Ctrl+Z?). Hoje, ambos os `ShortcutService` escutam `document.keydown` e ambos disparam — comportamento aceitável em routing (só um editor mounted) mas problemático em split-view. Registrar como **D-???? Focus-aware shortcut dispatch** quando o caso real aparecer.
 - **Helper de UI scope** (`provideSvgEngineUiScope()`) cobrindo `SvgeContextMenuService`: deferir até demanda concreta — em routing single-editor o singleton root funciona.
 - **Auto-cleanup de localStorage por scope** (`AutoSaveService` salva com chave fixa): cada editor scope sobrescreve o mesmo localStorage key. Para multi-editor real, precisaria de keys distintas por instância. Deferir.
 
@@ -1388,7 +1388,7 @@ Plugins como `builtinEditorShortcutsPlugin` registram handlers que disparam `bus
 
 - **Data**: 2026-05-21
 - **Status**: Decidida + implementada
-- **Contexto**: A library tinha **componentes UI completos** (`<svge-menu-bar>`, `<svge-toolbar>`, `<svge-context-menu>`, `<svge-tools-palette>`, `<svge-tool-options>`, `<svge-status-bar>`, `<svge-inspector>`, `<svge-layers-panel>`, `<svge-color-picker>`, `<svge-effects-panel>`, etc.) **todos wired aos services correspondentes**. E tinha **commands reais no core** (Move/Group/Ungroup/Remove/Reorder/etc.). Mas **não existia um plugin built-in que conectasse os dois** — o único populador de menus era o `demoMenuBarPlugin` (em `projects/playground/`), cujos `run()` eram puramente `console.info(...)`. Resultado: ao consumir o shell pro Mosaicoo, os menus apareciam visualmente profissionais mas **nenhum botão fazia ação real**.
+- **Contexto**: A library tinha **componentes UI completos** (`<svge-menu-bar>`, `<svge-toolbar>`, `<svge-context-menu>`, `<svge-tools-palette>`, `<svge-tool-options>`, `<svge-status-bar>`, `<svge-inspector>`, `<svge-layers-panel>`, `<svge-color-picker>`, `<svge-effects-panel>`, etc.) **todos wired aos services correspondentes**. E tinha **commands reais no core** (Move/Group/Ungroup/Remove/Reorder/etc.). Mas **não existia um plugin built-in que conectasse os dois** — o único populador de menus era o `demoMenuBarPlugin` (em `projects/playground/`), cujos `run()` eram puramente `console.info(...)`. Resultado: ao consumir o shell pro num host, os menus apareciam visualmente profissionais mas **nenhum botão fazia ação real**.
 
 ### Decisão
 
@@ -1471,7 +1471,7 @@ Depois: **fonte única em `edit/lib/menu/menu-slots.ts`**. `ui` re-exporta para 
 | D-046?     | NLU/SLM para comandos — Fase 1 ✅ (2026-05-22); Fases 2 + 3 pendentes                                              |
 | D-022b?    | Pivot afetar scale/resize (estilo Affinity completo); adiar pós-Fase 3                                             |
 
-> **Nota**: D-023 era "API formal de plugins" (cumprida pelo D-020 expandido em 2026-05-15). D-024 era "Versionamento + changelog" (renumerada para D-031 porque o número D-024 foi reusado para `ScriptRuntimePlugin`). D-030 era "Workspace/Página: A vs B" (cumprida pelo D-021 resolvido como Option C). D-032 entra como pendente para multi-page futuro. Sequência de IDs cumpridas em 2026-05-15: D-020, D-021, D-023, D-024. Em 2026-05-20: D-026 (alinhamento estrutural io/optimize); o número D-026 era previamente reservado para i18n — renomeado para D-033. D-036 (consolidação de helpers compartilhados) entrou no mesmo dia. **D-034 + D-035 + D-037** (shell-refinement) entraram em 2026-05-20 mais tarde no mesmo dia — adiamento "pós-Fase 6d" foi reduzido pois caso de uso Mosaicoo (canvas embedável em painéis menores + editor completo) demandou ambas formas garantidamente. **D-038 + D-039 + D-040** (Sprint Pro-Editor + interactions + polish) entraram em 2026-05-20 fechando o ciclo do shell profissional. **D-031** (release tooling) também entrou em 2026-05-20 — destrava `npm publish` via `standard-version` + workflow `release.yml` condicional ao secret `NPM_TOKEN`; a decisão de registry definitivo (D-025?) permanece pendente.
+> **Nota**: D-023 era "API formal de plugins" (cumprida pelo D-020 expandido em 2026-05-15). D-024 era "Versionamento + changelog" (renumerada para D-031 porque o número D-024 foi reusado para `ScriptRuntimePlugin`). D-030 era "Workspace/Página: A vs B" (cumprida pelo D-021 resolvido como Option C). D-032 entra como pendente para multi-page futuro. Sequência de IDs cumpridas em 2026-05-15: D-020, D-021, D-023, D-024. Em 2026-05-20: D-026 (alinhamento estrutural io/optimize); o número D-026 era previamente reservado para i18n — renomeado para D-033. D-036 (consolidação de helpers compartilhados) entrou no mesmo dia. **D-034 + D-035 + D-037** (shell-refinement) entraram em 2026-05-20 mais tarde no mesmo dia — adiamento "pós-Fase 6d" foi reduzido pois o caso de uso do host (canvas embedável em painéis menores + editor completo) demandou ambas formas garantidamente. **D-038 + D-039 + D-040** (Sprint Pro-Editor + interactions + polish) entraram em 2026-05-20 fechando o ciclo do shell profissional. **D-031** (release tooling) também entrou em 2026-05-20 — destrava `npm publish` via `standard-version` + workflow `release.yml` condicional ao secret `NPM_TOKEN`; a decisão de registry definitivo (D-025?) permanece pendente.
 
 > **D-045?** (registrado em 2026-05-21, sem prazo): hoje a library é Angular-only (D-001). Pergunta levantada: viabilidade de distribuir em React / React Native / Vue / Vanilla JS. **Status atual**: `core` + `io` + `optimize` são parcialmente neutros (usam `@angular/core` apenas para `signal()` reativo + `@Injectable` em registries) — funcionam fora de Angular com Angular core como peer dep (~50KB) tratando classes como objects. `render` + `edit` + `ui` são Angular-bound (components/directives). RN não suportado por causa do DOM SVG web-only. **Trilha viável** se reabrir: extrair `@svg-engine/core` puro TS (signals → biblioteca neutra tipo `@preact/signals-core`), criar wrappers `@svg-engine/react`, `@svg-engine/vue`, `@svg-engine/web-components` (via `@angular/elements`). D-017 (headless boundary) facilita o destilamento. D-001 explicitamente rejeitou inicialmente mas com nota "pode ser destilado depois se necessário". Apenas registro — não há sprint planejada.
 
@@ -1538,17 +1538,17 @@ interface NluIntent {
 
 ### Restrições e trade-offs (não esquecer ao reabrir)
 
-| Tópico                 | Tratamento                                                                                                                    |
-| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Bundle size            | Fase 1 entra default; Fase 2/3 são entry points lazy-loaded — **D-017 preserva headless puro**                                |
-| Privacidade            | Tudo local; **zero envio para servidor** — diferencial vs Copilot/Cursor                                                      |
-| Determinismo           | NLU sempre tem risco de erro → ações destrutivas (delete, clear) **sempre** com confirmation gate configurável                |
-| i18n (D-033?)          | Rule-based: dicionários PT/EN; ML: modelos multilíngues existem (XLM-R, Multilingual MiniLM)                                  |
-| Acessibilidade         | Voz + NLU é uma feature **enorme** de acessibilidade (usuários com mobilidade reduzida) — esse é um argumento forte por si só |
-| Mosaicoo (D-037)       | Plugin opt-in; **Modo 1 (headless puro) continua sem dependência**                                                            |
-| Cold start (Fase 2/3)  | Primeiro uso baixa o modelo (3–10s para SLM); UI deve mostrar progresso. localStorage cache via OPFS / IndexedDB              |
-| WebGPU obrigatório (3) | Fallback: se ausente, cai para Fase 2; documentar requisito de hardware                                                       |
-| Atualização de modelo  | Hash-pinned download URLs; mecanismo de migração para quando modelo evoluir                                                   |
+| Tópico                  | Tratamento                                                                                                                    |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Bundle size             | Fase 1 entra default; Fase 2/3 são entry points lazy-loaded — **D-017 preserva headless puro**                                |
+| Privacidade             | Tudo local; **zero envio para servidor** — diferencial vs Copilot/Cursor                                                      |
+| Determinismo            | NLU sempre tem risco de erro → ações destrutivas (delete, clear) **sempre** com confirmation gate configurável                |
+| i18n (D-033?)           | Rule-based: dicionários PT/EN; ML: modelos multilíngues existem (XLM-R, Multilingual MiniLM)                                  |
+| Acessibilidade          | Voz + NLU é uma feature **enorme** de acessibilidade (usuários com mobilidade reduzida) — esse é um argumento forte por si só |
+| Consumidor/host (D-037) | Plugin opt-in; **Modo 1 (headless puro) continua sem dependência**                                                            |
+| Cold start (Fase 2/3)   | Primeiro uso baixa o modelo (3–10s para SLM); UI deve mostrar progresso. localStorage cache via OPFS / IndexedDB              |
+| WebGPU obrigatório (3)  | Fallback: se ausente, cai para Fase 2; documentar requisito de hardware                                                       |
+| Atualização de modelo   | Hash-pinned download URLs; mecanismo de migração para quando modelo evoluir                                                   |
 
 ### Fase 1 implementada (2026-05-22)
 
@@ -1597,8 +1597,8 @@ Sort secundário (tiebreaker quando |Δconfidence| ≤ 0.05): `matches.length` d
 
 ### Quando reabrir
 
-- Demanda explícita de consumer (Mosaicoo, third-party) por command palette / voice
-- Mosaicoo entrar em modo acessibilidade explícito
+- Demanda explícita de consumidor (host ou third-party) por command palette / voice
+- O host entrar em modo acessibilidade explícito
 - Atingir nível de maturidade onde o catálogo de intents auto-descobertos do `MenuContributionRegistry` cobrir comandos suficientes para validar a Fase 1 standalone
 
 ### D-046 voz híbrida — reconhecimento de voz local (Whisper WASM) — 2026-06-07
@@ -2563,13 +2563,12 @@ Federation.**
   em produção (`svgstudio.mosaicoo.tech/plugins/...`), mas só para plugins
   **autônomos** — um plugin que importa `@mosaicoo/svg-engine` carrega uma 2ª cópia e o
   DI não casa.
-- **Alternativa avaliada e rejeitada**: **Native Federation** (spike real na
-  branch `spike/native-federation-3.1`). Host/remote buildam e o Angular
-  compartilha, mas os **entry-points secundários** (`@mosaicoo/svg-engine/edit`/`core`…)
-  não fecham (shareAll só cobre o primário; `share()` explícito é descartado
-  por `ignoreUnusedDeps:true`; desligar a feature quebra o build na stack ML
-  nativa). Custo de integração alto/incerto com 9 entry-points + ML. Detalhes
-  em `SPIKE-native-federation-3.1.md` (na branch).
+- **Alternativa avaliada e rejeitada**: carregar plugins como _remotes_ que
+  compartilham o runtime do svg-engine com o host. Host e remote buildam e o
+  Angular é compartilhado, mas os **entry-points secundários**
+  (`@mosaicoo/svg-engine/edit`/`core`…) não fecham, e o custo de integração é
+  alto/incerto com 9 entry-points + ML. O registro técnico dessa avaliação é
+  mantido fora deste repositório.
 - **Decisão**: três canais com um princípio comum (lib = mecanismo, app =
   política):
   1. **Build-time/npm** (interno + embedding) — `EditorPlugin` +
@@ -2938,8 +2937,8 @@ number 50 + unit`), o slider sobrava ~75px.
 - **Data**: 2026-07-07
 - **Status**: Aceita
 - **Contexto**: SVGs autorados por ferramentas externas (Illustrator/Inkscape)
-  usam `id` para identificar elementos que sistemas downstream (ex.: mapas do
-  `two`, consumidor do svg-engine) ligam a dados/thresholds. O round-trip
+  usam `id` para identificar elementos que sistemas downstream (ex.: um
+  visualizador de mapas que consome o svg-engine) ligam a dados/thresholds. O round-trip
   `svgImporter → svgExporter` **descartava** esse `id`: o importer sequer o
   capturava (a resolução de nome lê `<title>`/`inkscape:label`/`data-svge-name`,
   não `id`), e o exporter só emitia `<title>` de `metadata.name` (decisão
@@ -2979,7 +2978,7 @@ number 50 + unit`), o slider sobrava ~75px.
 - **Alternativas descartadas**: (a) emitir sempre = poluiria o output de assets
   criados no editor; (b) reusar `metadata.name` como id = mistura nome humano
   com id de bind (renomear quebraria o bind); (c) script pós-export (a saída do
-  D-072g) = não serve ao fluxo editar-e-salvar do `two`.
+  D-072g) = não serve ao fluxo editar-e-salvar desse consumidor.
 - **Verificação**: `build:lib` + `lint` (3 projetos) + `test:lib` (**3012**)
   verdes; API snapshot regenerado (+`stripAuthoredIdsOptimizer`); browser no
   `/pro-editor` (campo Element ID renderiza; nó novo = vazio; digitar `innerroot`
@@ -2992,7 +2991,7 @@ number 50 + unit`), o slider sobrava ~75px.
 - **Contexto**: Angular 22.2 (estável desde 2026-06-03) exige **TypeScript 6.0**
   e **Node ≥ 22.22.3 / ≥ 24.15**. Política oficial: um app só consome lib
   compilada com Angular **igual ou menor** — publicar a lib buildada em 22
-  arrastaria todos os consumidores (mosaicoo-front-end, svgengine-playground,
+  arrastaria todos os consumidores (apps em produção, svgengine-playground,
   svgengine-test-npm, todos em 21.2). Exigência do produto: subir a lib **sem**
   obrigar a migração dos consumidores agora.
 - **Decisão — duas linhas**: `main` → **0.3.x** (Angular 22, peers `^22.0.0`,
